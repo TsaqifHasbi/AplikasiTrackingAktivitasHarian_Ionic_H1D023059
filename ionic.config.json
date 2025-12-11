@@ -1,0 +1,7 @@
+{
+  "name": "AplikasiTrackingAktivitasHarian_Ionic_H1D023059",
+  "integrations": {
+    "capacitor": {}
+  },
+  "type": "react-vite"
+}
