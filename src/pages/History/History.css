@@ -1,0 +1,242 @@
+.history-content {
+    --background: #0a0a0f;
+}
+
+.history-toolbar {
+    --background: #0a0a0f;
+    --border-style: none;
+}
+
+.history-toolbar ion-title {
+    font-size: 24px;
+    font-weight: 700;
+    padding-inline: 20px;
+    text-align: left;
+    color: #f1f5f9;
+}
+
+/* Period Navigation Slider (Arrow Style) */
+.period-nav-container {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 16px 20px;
+    background: #0a0a0f;
+    position: sticky;
+    top: 0;
+    z-index: 10;
+}
+
+.period-nav-btn {
+    background: #161622;
+    border: 1px solid #1e293b;
+    color: #f1f5f9;
+    width: 40px;
+    height: 40px;
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 20px;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.period-nav-btn:active {
+    background: #1e293b;
+    transform: scale(0.95);
+}
+
+.period-nav-btn:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+    background: #0f0f18;
+    color: #64748b;
+    border-color: transparent;
+}
+
+.period-display {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    background: #161622;
+    padding: 10px 20px;
+    border-radius: 14px;
+    border: 1px solid #1e293b;
+    min-width: 180px;
+    justify-content: center;
+}
+
+.period-icon-indicator {
+    color: #3b82f6;
+    font-size: 18px;
+}
+
+.period-label {
+    font-size: 15px;
+    font-weight: 600;
+    color: #f1f5f9;
+}
+
+/* Stats Card */
+.stats-card {
+    background: #161622;
+    border-radius: 16px;
+    padding: 20px;
+    margin: 0 20px 24px;
+    display: flex;
+    align-items: center;
+    border: 1px solid #1e293b;
+}
+
+.stats-card.gradient {
+    background: linear-gradient(135deg, #161622 0%, #1e293b 100%);
+    border: none;
+}
+
+.stat-item {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 4px;
+}
+
+.stat-divider {
+    width: 1px;
+    height: 40px;
+    background: rgba(255, 255, 255, 0.1);
+}
+
+.stat-value {
+    font-size: 24px;
+    font-weight: 700;
+    color: #f1f5f9;
+}
+
+.stat-label {
+    font-size: 12px;
+    color: #94a3b8;
+}
+
+/* Grouped List */
+.grouped-activity-list {
+    padding: 0 20px 80px;
+}
+
+.date-group {
+    margin-bottom: 24px;
+}
+
+.date-header {
+    font-size: 14px;
+    font-weight: 600;
+    color: #64748b;
+    margin-bottom: 12px;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+/* Compact Card */
+.activity-card-compact {
+    background: #161622;
+    border-radius: 14px;
+    border: 1px solid #1e293b;
+    padding: 12px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.card-icon.mini {
+    width: 40px;
+    height: 40px;
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+}
+
+.card-icon.mini ion-icon {
+    font-size: 20px;
+}
+
+.card-content {
+    flex: 1;
+    min-width: 0;
+}
+
+.card-content h4 {
+    margin: 0 0 6px 0;
+    font-size: 15px;
+    font-weight: 600;
+    color: #f1f5f9;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.card-meta {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.category-badge.mini {
+    padding: 2px 8px;
+    border-radius: 6px;
+    font-size: 10px;
+    font-weight: 600;
+}
+
+.time-info {
+    font-size: 11px;
+    color: #64748b;
+    display: flex;
+    align-items: center;
+    gap: 4px;
+}
+
+.card-right {
+    text-align: right;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 4px;
+}
+
+.duration-text {
+    font-size: 14px;
+    font-weight: 700;
+    color: #f1f5f9;
+}
+
+.delete-btn-mini {
+    background: transparent;
+    border: none;
+    padding: 8px;
+    color: #64748b;
+    margin-left: 4px;
+}
+
+.delete-btn-mini:active {
+    color: #ef4444;
+}
+
+/* Loading */
+.loading-container {
+    display: flex;
+    justify-content: center;
+    padding: 40px;
+}
+
+.empty-state {
+    text-align: center;
+    padding: 40px 20px;
+}
+
+.empty-state p {
+    color: #64748b;
+    font-size: 14px;
+}

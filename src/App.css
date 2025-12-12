@@ -1,0 +1,241 @@
+/**
+ * App Global Styles - Dark Mode Modern
+ * Fixed safe area and layout
+ */
+
+/* Safe Area Variables */
+:root {
+    --ion-safe-area-top: env(safe-area-inset-top, 24px);
+    --ion-safe-area-bottom: env(safe-area-inset-bottom, 0);
+}
+
+/* App Loading Screen */
+.app-loading {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    height: 100vh;
+    background: #0a0a0f;
+    padding-top: var(--ion-safe-area-top);
+}
+
+.loading-content {
+    text-align: center;
+}
+
+.loading-spinner {
+    width: 44px;
+    height: 44px;
+    border: 3px solid #1e293b;
+    border-top-color: #3b82f6;
+    border-radius: 50%;
+    animation: spin 1s linear infinite;
+    margin: 0 auto 18px;
+}
+
+@keyframes spin {
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+.loading-content h2 {
+    font-size: 20px;
+    font-weight: 600;
+    color: #f1f5f9;
+    margin: 0 0 6px 0;
+}
+
+.loading-content p {
+    font-size: 13px;
+    color: #64748b;
+    margin: 0;
+}
+
+/* App Error Screen */
+.app-error {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    height: 100vh;
+    background: #0a0a0f;
+    padding: 20px;
+    padding-top: var(--ion-safe-area-top);
+}
+
+.error-content {
+    text-align: center;
+    max-width: 300px;
+}
+
+.error-icon {
+    font-size: 48px;
+    margin-bottom: 14px;
+}
+
+.error-content h2 {
+    font-size: 17px;
+    font-weight: 600;
+    color: #f1f5f9;
+    margin: 0 0 10px 0;
+}
+
+.error-content p {
+    font-size: 13px;
+    color: #94a3b8;
+    margin: 0 0 20px 0;
+}
+
+.error-content button {
+    padding: 10px 24px;
+    background: #3b82f6;
+    border: none;
+    border-radius: 10px;
+    color: white;
+    font-size: 14px;
+    font-weight: 500;
+    cursor: pointer;
+}
+
+/* Tab Bar */
+.app-tab-bar {
+    --background: #0f0f18;
+    --border: none;
+    height: 56px;
+    padding-bottom: var(--ion-safe-area-bottom);
+    border-top: 1px solid #1e293b;
+}
+
+.app-tab-bar ion-tab-button {
+    --color: #64748b;
+    --color-selected: #3b82f6;
+    --padding-top: 6px;
+    --padding-bottom: 6px;
+}
+
+.app-tab-bar ion-tab-button ion-icon {
+    font-size: 22px;
+}
+
+.app-tab-bar ion-tab-button ion-label {
+    font-size: 10px;
+    font-weight: 500;
+    margin-top: 2px;
+}
+
+/* Header Safe Area */
+ion-header {
+    padding-top: var(--ion-safe-area-top);
+    background: var(--ion-toolbar-background, #0a0a0f);
+}
+
+ion-header::after {
+    display: none;
+}
+
+/* Ion Components Dark Override */
+ion-content {
+    --background: #0a0a0f;
+}
+
+ion-toolbar {
+    --min-height: 48px;
+}
+
+ion-alert {
+    --background: #161622;
+}
+
+ion-alert .alert-wrapper {
+    border-radius: 14px !important;
+    background: #161622;
+    border: 1px solid #1e293b;
+}
+
+ion-alert .alert-title {
+    color: #f1f5f9;
+    font-size: 16px;
+    font-weight: 600;
+}
+
+ion-alert .alert-message {
+    color: #94a3b8;
+    font-size: 13px;
+}
+
+ion-alert button.alert-button {
+    color: #3b82f6;
+    font-weight: 500;
+}
+
+/* Custom Popover for Dropdown */
+.custom-popover {
+    --background: #161622;
+    --width: 290px;
+    /* Lebar disesuaikan dengan modal */
+    --box-shadow: 0 4px 16px rgba(0, 0, 0, 0.5);
+    --color: #f1f5f9;
+    --offset-y: 5px;
+}
+
+.custom-popover .popover-content {
+    background: #161622;
+    border: 1px solid #1e293b;
+    border-radius: 12px !important;
+}
+
+.custom-popover ion-list {
+    background: #161622;
+    padding: 4px 0;
+}
+
+.custom-popover ion-item {
+    --background: #161622;
+    --color: #f1f5f9;
+    --border-color: #1e293b;
+    --padding-start: 16px;
+}
+
+.custom-popover ion-item:last-child {
+    --border-width: 0;
+}
+
+/* Action Sheet Dark Mode (Cleanup previous edit if needed later) */
+ion-action-sheet {
+    --background: #161622;
+    --color: #f1f5f9;
+}
+
+ion-toast {
+    --background: #1e293b;
+    --color: #f1f5f9;
+    --border-radius: 10px;
+}
+
+ion-refresher-content {
+    --color: #3b82f6;
+}
+
+ion-fab-button {
+    --background: #3b82f6;
+}
+
+/* Status bar background for Android */
+ion-app {
+    margin-top: 0 !important;
+}
+
+/* Scrollbar */
+::-webkit-scrollbar {
+    width: 4px;
+    height: 4px;
+}
+
+::-webkit-scrollbar-track {
+    background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+    background: #1e293b;
+    border-radius: 2px;
+}
