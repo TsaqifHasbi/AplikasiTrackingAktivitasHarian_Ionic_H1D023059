@@ -51,7 +51,7 @@ const Timer: React.FC = () => {
     const [toastMessage, setToastMessage] = useState<string>('');
     const [showSaveAlert, setShowSaveAlert] = useState<boolean>(false);
     const [showDiscardAlert, setShowDiscardAlert] = useState<boolean>(false);
-    const [isSaving, setIsSaving] = useState<boolean>(false);
+    const [, setIsSaving] = useState<boolean>(false);
 
     const {
         elapsedTime,
@@ -152,7 +152,9 @@ const Timer: React.FC = () => {
         setShowDiscardAlert(false);
     };
 
-    const handleBackPress = useCallback(() => {
+    // Handler untuk back press (bisa digunakan untuk hardware back button)
+    // eslint-disable-next-line @typescript-eslint/no-unused-vars
+    const _handleBackPress = useCallback(() => {
         if (elapsedTime > 0 && status !== 'idle') {
             setShowSaveAlert(true);
             return false;
@@ -238,6 +240,7 @@ const Timer: React.FC = () => {
                             className="control-btn secondary"
                             onClick={handleReset}
                             disabled={elapsedTime === 0}
+                            aria-label="Reset timer"
                         >
                             <IonIcon icon={refreshOutline} />
                         </button>
@@ -246,6 +249,7 @@ const Timer: React.FC = () => {
                         <button
                             className={`control-btn primary ${isRunning ? 'running' : ''}`}
                             onClick={handleStartPause}
+                            aria-label={isRunning ? 'Jeda timer' : 'Mulai timer'}
                         >
                             <IonIcon icon={isRunning ? pauseOutline : playOutline} />
                         </button>
@@ -255,6 +259,7 @@ const Timer: React.FC = () => {
                             className="control-btn secondary danger"
                             onClick={handleStop}
                             disabled={elapsedTime === 0}
+                            aria-label="Hentikan dan simpan"
                         >
                             <IonIcon icon={stopOutline} />
                         </button>

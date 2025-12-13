@@ -3,7 +3,7 @@
  * Halaman grafik statistik aktivitas mingguan
  */
 
-import React, { useState, useEffect, useCallback } from 'react';
+import React, { useState, useCallback } from 'react';
 import {
     IonContent,
     IonHeader,
@@ -36,15 +36,16 @@ import {
     ArcElement,
     Title,
     Tooltip,
-    Legend
+    Legend,
+    TooltipItem
 } from 'chart.js';
 import { Bar, Doughnut } from 'react-chartjs-2';
 import { activityLogService } from '../../services/activityLogService';
 import { activityService } from '../../services/activityService';
 import { CategoryStats } from '../../models/ActivityLog';
-import { CATEGORY_COLORS, ActivityCategory } from '../../models/Activity';
+import { CATEGORY_COLORS } from '../../models/Activity';
 import { getLast7Days, getShortDayName, getDateDaysAgo, getTodayDate } from '../../utils/date';
-import { formatDurationReadable, secondsToMinutes } from '../../utils/format';
+import { formatDurationReadable } from '../../utils/format';
 import './Charts.css';
 
 // Register Chart.js components
@@ -140,8 +141,8 @@ const Charts: React.FC = () => {
                 padding: 12,
                 cornerRadius: 8,
                 callbacks: {
-                    label: (context: any) => {
-                        const minutes = context.raw;
+                    label: (context: TooltipItem<'bar'>) => {
+                        const minutes = context.raw as number;
                         const hrs = Math.floor(minutes / 60);
                         const mins = minutes % 60;
                         return hrs > 0 ? `${hrs}j ${mins}m` : `${mins}m`;
@@ -165,9 +166,10 @@ const Charts: React.FC = () => {
                 ticks: {
                     color: '#6b7280',
                     font: { size: 11 },
-                    callback: (value: any) => {
-                        const hrs = Math.floor(value / 60);
-                        const mins = value % 60;
+                    callback: (value: number | string) => {
+                        const numValue = typeof value === 'string' ? parseFloat(value) : value;
+                        const hrs = Math.floor(numValue / 60);
+                        const mins = numValue % 60;
                         return hrs > 0 ? `${hrs}j ${mins}m` : `${mins}m`;
                     }
                 },
@@ -200,8 +202,8 @@ const Charts: React.FC = () => {
                 padding: 12,
                 cornerRadius: 8,
                 callbacks: {
-                    label: (context: any) => {
-                        const minutes = context.raw;
+                    label: (context: TooltipItem<'doughnut'>) => {
+                        const minutes = context.raw as number;
                         const hrs = Math.floor(minutes / 60);
                         const mins = minutes % 60;
                         const label = hrs > 0 ? `${hrs}j ${mins}m` : `${mins}m`;
@@ -296,7 +298,7 @@ const Charts: React.FC = () => {
                                     )}
                                 </div>
                                 <div className="chart-legend">
-                                    {categoryStats.map((stat, index) => (
+                                    {categoryStats.map((stat) => (
                                         <div key={stat.category} className="legend-item">
                                             <div
                                                 className="legend-color"

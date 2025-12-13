@@ -62,7 +62,7 @@ setupIonicReact({
 });
 
 const App: React.FC = () => {
-  const { isReady, isLoading, error } = useSQLite();
+  const { isLoading, error } = useSQLite();
   const [selectedTab, setSelectedTab] = useState<string>('home');
 
   if (isLoading) {

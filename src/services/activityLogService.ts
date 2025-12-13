@@ -5,7 +5,6 @@
 
 import { sqliteService } from '../database/sqlite';
 import {
-  ActivityLog,
   ActivityLogWithName,
   CreateActivityLogDTO,
   DailyStats,
@@ -264,7 +263,7 @@ class ActivityLogService {
    */
   async updateStatus(id: number, status: LogStatus, duration_seconds?: number): Promise<boolean> {
     let sql = `UPDATE activity_logs SET status = ?`;
-    const params: any[] = [status];
+    const params: (LogStatus | number)[] = [status];
 
     if (duration_seconds !== undefined) {
       sql += `, duration_seconds = ?`;

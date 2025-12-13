@@ -16,9 +16,7 @@ import {
     IonInput,
     IonLabel,
     IonToast,
-    IonIcon,
-    IonSelect,
-    IonSelectOption
+    IonIcon
 } from '@ionic/react';
 import {
     checkmarkCircle,
@@ -27,7 +25,10 @@ import {
     briefcaseOutline,
     bookOutline,
     schoolOutline,
-    appsOutline
+    appsOutline,
+    heartOutline,
+    bedOutline,
+    colorPaletteOutline
 } from 'ionicons/icons';
 import { useHistory, useParams, useLocation } from 'react-router-dom';
 import { activityService } from '../../services/activityService';
@@ -45,9 +46,12 @@ interface LocationState {
 const getCategoryIcon = (category: ActivityCategory) => {
     const icons: Record<ActivityCategory, string> = {
         'Olahraga': fitnessOutline,
-        'Bekerja': briefcaseOutline,
         'Membaca': bookOutline,
         'Belajar': schoolOutline,
+        'Beribadah': heartOutline,
+        'Bekerja': briefcaseOutline,
+        'Istirahat': bedOutline,
+        'Hobi': colorPaletteOutline,
         'Lainnya': appsOutline
     };
     return icons[category] || appsOutline;

@@ -20,7 +20,6 @@ import {
     IonFab,
     IonFabButton,
     IonModal,
-    IonInput,
     IonSelect,
     IonSelectOption,
     RefresherEventDetail
@@ -39,12 +38,15 @@ import {
     bookOutline,
     schoolOutline,
     appsOutline,
+    heartOutline,
+    bedOutline,
+    colorPaletteOutline,
     playOutline,
     createOutline,
-    closeOutline
+    // closeOutline
 } from 'ionicons/icons';
 import { useTimer } from '../../hooks/useTimer';
-import { Activity, CATEGORY_COLORS, ActivityCategory, ACTIVITY_CATEGORIES } from '../../models/Activity';
+import { CATEGORY_COLORS, ActivityCategory, ACTIVITY_CATEGORIES } from '../../models/Activity';
 import { ActivityLogWithName } from '../../models/ActivityLog';
 import { activityService } from '../../services/activityService';
 import { activityLogService } from '../../services/activityLogService';
@@ -55,9 +57,12 @@ import './Home.css';
 const getCategoryIcon = (category: ActivityCategory) => {
     const icons: Record<ActivityCategory, string> = {
         'Olahraga': fitnessOutline,
-        'Bekerja': briefcaseOutline,
         'Membaca': bookOutline,
         'Belajar': schoolOutline,
+        'Beribadah': heartOutline,
+        'Bekerja': briefcaseOutline,
+        'Istirahat': bedOutline,
+        'Hobi': colorPaletteOutline,
         'Lainnya': appsOutline
     };
     return icons[category] || appsOutline;
@@ -67,7 +72,7 @@ const Home: React.FC = () => {
     const [todayLogs, setTodayLogs] = useState<ActivityLogWithName[]>([]);
     const [completedCount, setCompletedCount] = useState<number>(0);
     const [totalDuration, setTotalDuration] = useState<number>(0);
-    const [loading, setLoading] = useState<boolean>(true);
+    const [, setLoading] = useState<boolean>(true);
     const [showToast, setShowToast] = useState<boolean>(false);
     const [toastMessage, setToastMessage] = useState<string>('');
     const [showDeleteAlert, setShowDeleteAlert] = useState<boolean>(false);
@@ -285,15 +290,15 @@ const Home: React.FC = () => {
                         </div>
                         <div className="timer-controls">
                             {status === 'running' ? (
-                                <button className="control-btn pause" onClick={handlePauseTimer}>
+                                <button className="control-btn pause" onClick={handlePauseTimer} aria-label="Jeda timer">
                                     <IonIcon icon={pauseCircle} />
                                 </button>
                             ) : (
-                                <button className="control-btn play" onClick={handleResumeTimer}>
+                                <button className="control-btn play" onClick={handleResumeTimer} aria-label="Lanjutkan timer">
                                     <IonIcon icon={playCircle} />
                                 </button>
                             )}
-                            <button className="control-btn stop" onClick={handleStopTimer}>
+                            <button className="control-btn stop" onClick={handleStopTimer} aria-label="Hentikan timer">
                                 <IonIcon icon={stopCircle} />
                             </button>
                         </div>
@@ -381,6 +386,7 @@ const Home: React.FC = () => {
                                         setLogToDelete(log);
                                         setShowDeleteAlert(true);
                                     }}
+                                    aria-label="Hapus aktivitas"
                                 >
                                     <IonIcon icon={trashOutline} />
                                 </button>

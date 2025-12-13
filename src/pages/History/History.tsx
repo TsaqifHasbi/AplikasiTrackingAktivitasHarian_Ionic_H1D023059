@@ -16,9 +16,6 @@ import {
     IonSpinner,
     IonAlert,
     IonToast,
-    IonSegment,
-    IonSegmentButton,
-    IonLabel,
     useIonViewWillEnter,
     RefresherEventDetail
 } from '@ionic/react';
@@ -32,7 +29,10 @@ import {
     briefcaseOutline,
     bookOutline,
     schoolOutline,
-    appsOutline
+    appsOutline,
+    heartOutline,
+    bedOutline,
+    colorPaletteOutline
 } from 'ionicons/icons';
 import { activityLogService } from '../../services/activityLogService';
 import { ActivityLogWithName } from '../../models/ActivityLog';
@@ -44,9 +44,12 @@ import './History.css';
 const getCategoryIcon = (category: ActivityCategory) => {
     const icons: Record<ActivityCategory, string> = {
         'Olahraga': fitnessOutline,
-        'Bekerja': briefcaseOutline,
         'Membaca': bookOutline,
         'Belajar': schoolOutline,
+        'Beribadah': heartOutline,
+        'Bekerja': briefcaseOutline,
+        'Istirahat': bedOutline,
+        'Hobi': colorPaletteOutline,
         'Lainnya': appsOutline
     };
     return icons[category] || appsOutline;
@@ -79,7 +82,6 @@ const History: React.FC = () => {
     // Data States
     const [allLogs, setAllLogs] = useState<ActivityLogWithName[]>([]);
     const [groupedLogs, setGroupedLogs] = useState<{ [date: string]: ActivityLogWithName[] }>({});
-    const [availablePeriods, setAvailablePeriods] = useState<string[]>([]);
 
     // UI States
     const [loading, setLoading] = useState<boolean>(true);
@@ -93,11 +95,6 @@ const History: React.FC = () => {
     // State untuk navigasi slider
     const [periodIndex, setPeriodIndex] = useState<number>(0);
     const [periodList, setPeriodList] = useState<string[]>(['week', 'month']);
-
-    // Helper wrapper for stats update (karena dipisah di processData, state perlu di-pass atau di-set global)
-    // Sederhananya, saya satukan logic update stats di processData tapi saya butuh setternya
-    const setTotalActivities = (count: number) => setTotalPeriodCount(count);
-    const setTotalDuration = (duration: number) => setTotalPeriodDuration(duration);
 
     const processData = useCallback((logs: ActivityLogWithName[], period: string) => {
         // 1. Filter Logs based on Period
@@ -113,8 +110,8 @@ const History: React.FC = () => {
         }
 
         // 2. Calculate Stats
-        setTotalActivities(filteredLogs.length);
-        setTotalDuration(filteredLogs.reduce((sum, log) => sum + log.duration_seconds, 0));
+        setTotalPeriodCount(filteredLogs.length);
+        setTotalPeriodDuration(filteredLogs.reduce((sum, log) => sum + log.duration_seconds, 0));
 
         // 3. Group Logs by Date
         const groups: { [date: string]: ActivityLogWithName[] } = {};
@@ -125,7 +122,7 @@ const History: React.FC = () => {
             groups[log.date].push(log);
         });
         setGroupedLogs(groups);
-    }, [setTotalActivities, setTotalDuration]); // Dependencies for useCallback
+    }, []); // No external dependencies needed
 
     const loadData = useCallback(async () => {
         setLoading(true);
@@ -242,6 +239,7 @@ const History: React.FC = () => {
                         className="period-nav-btn"
                         onClick={handlePrevPeriod}
                         disabled={periodIndex === periodList.length - 1}
+                        aria-label="Periode sebelumnya"
                     >
                         <IonIcon icon={chevronBackOutline} />
                     </button>
@@ -255,6 +253,7 @@ const History: React.FC = () => {
                         className="period-nav-btn"
                         onClick={handleNextPeriod}
                         disabled={periodIndex === 0}
+                        aria-label="Periode berikutnya"
                     >
                         <IonIcon icon={chevronForwardOutline} />
                     </button>
@@ -329,6 +328,7 @@ const History: React.FC = () => {
                                                         setLogToDelete(log);
                                                         setShowDeleteAlert(true);
                                                     }}
+                                                    aria-label="Hapus log aktivitas"
                                                 >
                                                     <IonIcon icon={trashOutline} />
                                                 </button>

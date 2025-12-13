@@ -75,7 +75,7 @@ class ActivityService {
      */
     async isNameExists(name: string, excludeId?: number): Promise<boolean> {
         let sql = `SELECT COUNT(*) as count FROM activities WHERE LOWER(name) = LOWER(?)`;
-        const params: any[] = [name];
+        const params: (string | number)[] = [name];
 
         if (excludeId) {
             sql += ` AND id != ?`;
